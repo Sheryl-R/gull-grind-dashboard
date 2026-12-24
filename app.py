@@ -1,6 +1,8 @@
 import streamlit as st
 import pandas as pd
 
+from forecast import show_forecast
+
 st.title("Gull & Grind Sales Dashboard")
 
 sales = pd.read_csv("data/gull_grind_daily_sales.csv", parse_dates=["date"])
@@ -184,3 +186,6 @@ st.write("Missing values:")
 st.dataframe(missing.rename(index=names).rename("Missing days"))
 st.write("Averages use open days only. Missing values are left blank, not counted as zero. "
          "Averages and ratios skip them, so totals may be slightly low.")
+
+
+show_forecast(stores)
